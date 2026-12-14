@@ -1,23 +1,244 @@
-/* 情報デザインの改善前教材：意図的に装飾をほとんど付けていません。 */
+
+/* 全体のデザイン */
 body {
   font-family: Arial, sans-serif;
-  margin: 20px;
-  background: white;
+  margin: 0;
+  padding: 20px;
+  background: #e60012;
   color: black;
 }
-.app { max-width: 650px; }
-.app-header { display: flex; align-items: center; gap: 8px; }
-.app-icon { width: 32px; height: 32px; }
-h1 { font-size: 24px; }
-h2 { font-size: 18px; margin-bottom: 4px; }
-.todo-form { margin: 20px 0; }
-.todo-form label { display: block; margin-bottom: 4px; }
-.form-row { display: flex; gap: 4px; }
-.form-row input { width: 230px; max-width: 65%; }
-.section-heading { margin-top: 24px; }
-.todo-list { padding-left: 22px; }
-.todo-item { margin: 10px 0; }
-.todo-text { display: inline-block; vertical-align: middle; max-width: 72%; overflow-wrap: anywhere; }
-.completed .todo-text { text-decoration: line-through; }
-.delete-button { margin-left: 8px; }
-footer { margin-top: 32px; font-size: 12px; }
+
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ヘッダー */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+
+.app-icon {
+  width: 40px;
+  height: 40px;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+/* 日付 */
+.today-info {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+#today-date {
+  font-size: 25px;
+  margin: 5px;
+  font-weight: bold;
+}
+
+.catch-copy {
+  font-size: 18px;
+  font-weight: bold;
+  color: #e60012;
+  margin-bottom: 5px;
+}
+
+/* 天気・おみくじ */
+.daily-features {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.feature-box {
+  flex: 1;
+  min-width: 0;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.feature-box select {
+  max-width: 100%;
+  padding: 8px;
+}
+
+#weather-display,
+#fortune-result {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* 通知 */
+.notification-box {
+  background: #fff3a6;
+  border: 3px solid black;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+#notification-status {
+  font-size: 12px;
+}
+
+/* ToDo */
+.todo-content {
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+}
+
+.todo-form {
+  margin: 10px 0 25px;
+}
+
+.todo-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-row {
+  display: flex;
+  gap: 5px;
+}
+
+.form-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+}
+
+button {
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.due-date-row {
+  margin-top: 12px;
+}
+
+.due-date-row input {
+  padding: 5px;
+}
+
+.section-heading {
+  border-bottom: 3px solid #e60012;
+  margin-top: 20px;
+}
+
+.todo-list {
+  padding-left: 25px;
+}
+
+.todo-item {
+  margin: 15px 0;
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  overflow-wrap: anywhere;
+}
+
+.todo-text {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 65%;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+/* 重要なタスク */
+.important .todo-text {
+  color: black;
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.important-button {
+  margin-left: 5px;
+  background: #ffcc00;
+  color: black;
+}
+
+.important-button.is-important {
+  background: black;
+  color: white;
+}
+
+input[type="checkbox"] {
+  accent-color: #e60012;
+}
+
+.due-date {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 12px;
+  color: #666;
+}
+
+.delete-button {
+  margin-left: 5px;
+  background: #777;
+  font-size: 12px;
+}
+
+/* フッター */
+footer {
+  color: white;
+  text-align: center;
+  margin-top: 25px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 560px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .daily-features {
+    flex-direction: column;
+  }
+
+  .todo-item {
+    padding: 5px;
+  }
+
+  .todo-text {
+    max-width: 55%;
+  }
+}
