@@ -1,244 +1,209 @@
 
-/* 全体のデザイン */
+/* 背景を赤系に変更 */
 body {
   font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 20px;
-  background: #e60012;
-  color: black;
+  margin: 20px;
+  background: #e53935;
+  color: #222;
 }
 
 .app {
-  max-width: 700px;
-  margin: 0 auto;
+  max-width: 650px;
+  background: #fff5f5;
+  padding: 20px;
+  border-radius: 12px;
 }
 
-/* ヘッダー */
 .app-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: white;
+  gap: 8px;
 }
 
 .app-icon {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+}
+
+.app-header h1 {
+  font-size: 24px;
+}
+
+/* 右上の日付 */
+.today-date {
+  text-align: right;
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  margin: 0 0 10px 0;
 }
 
 h1 {
-  font-size: 30px;
-  font-weight: bold;
+  font-size: 24px;
 }
 
 h2 {
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-/* 日付 */
-.today-info {
-  background: white;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: center;
-  margin: 20px 0;
-}
-
-#today-date {
-  font-size: 25px;
-  margin: 5px;
-  font-weight: bold;
-}
-
-.catch-copy {
   font-size: 18px;
-  font-weight: bold;
-  color: #e60012;
-  margin-bottom: 5px;
-}
-
-/* 天気・おみくじ */
-.daily-features {
-  display: flex;
-  gap: 15px;
-  margin-bottom: 15px;
-}
-
-.feature-box {
-  flex: 1;
-  min-width: 0;
-  background: white;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.feature-box select {
-  max-width: 100%;
-  padding: 8px;
-}
-
-#weather-display,
-#fortune-result {
-  font-weight: bold;
-  font-size: 16px;
-}
-
-/* 通知 */
-.notification-box {
-  background: #fff3a6;
-  border: 3px solid black;
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-#notification-status {
-  font-size: 12px;
-}
-
-/* ToDo */
-.todo-content {
-  background: white;
-  border-radius: 12px;
-  padding: 15px;
+  margin-bottom: 4px;
 }
 
 .todo-form {
-  margin: 10px 0 25px;
+  margin: 20px 0;
 }
 
 .todo-form label {
   display: block;
-  margin-bottom: 5px;
-  font-weight: bold;
+  margin-bottom: 4px;
 }
 
 .form-row {
   display: flex;
-  gap: 5px;
+  gap: 4px;
 }
 
 .form-row input {
-  flex: 1;
-  min-width: 0;
-  padding: 8px;
-}
-
-button {
-  background: #222;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-button:hover {
-  opacity: 0.8;
-}
-
-.due-date-row {
-  margin-top: 12px;
-}
-
-.due-date-row input {
-  padding: 5px;
+  width: 230px;
+  max-width: 65%;
 }
 
 .section-heading {
-  border-bottom: 3px solid #e60012;
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .todo-list {
-  padding-left: 25px;
+  padding-left: 22px;
 }
 
 .todo-item {
-  margin: 15px 0;
-  padding: 8px;
-  border-bottom: 1px solid #ddd;
-  overflow-wrap: anywhere;
+  margin: 10px 0;
 }
 
 .todo-text {
   display: inline-block;
   vertical-align: middle;
-  max-width: 65%;
+  max-width: 72%;
+  overflow-wrap: anywhere;
+  color: #666;
 }
 
 .completed .todo-text {
   text-decoration: line-through;
-  color: #888;
 }
 
-/* 重要なタスク */
 .important .todo-text {
-  color: black;
-  font-weight: 900;
-  font-size: 18px;
+  color: #111;
+  font-weight: bold;
 }
 
 .important-button {
-  margin-left: 5px;
-  background: #ffcc00;
-  color: black;
-}
-
-.important-button.is-important {
-  background: black;
-  color: white;
-}
-
-input[type="checkbox"] {
-  accent-color: #e60012;
-}
-
-.due-date {
-  display: inline-block;
   margin-left: 8px;
-  font-size: 12px;
-  color: #666;
 }
 
 .delete-button {
-  margin-left: 5px;
-  background: #777;
-  font-size: 12px;
+  margin-left: 8px;
 }
 
-/* フッター */
 footer {
-  color: white;
-  text-align: center;
-  margin-top: 25px;
+  margin-top: 32px;
   font-size: 12px;
-  line-height: 1.8;
 }
 
-/* スマートフォン対応 */
-@media (max-width: 560px) {
-  body {
-    padding: 10px;
-  }
-
-  h1 {
-    font-size: 24px;
-  }
-
-  .daily-features {
-    flex-direction: column;
-  }
-
-  .todo-item {
-    padding: 5px;
-  }
-
-  .todo-text {
-    max-width: 55%;
-  }
+/* 今日の運勢画面 */
+.fortune-app {
+  max-width: 650px;
+  margin-top: 20px;
+  padding: 20px;
+  background: #fff5f5;
+  border-radius: 12px;
 }
+
+.fortune-header {
+  text-align: center;
+}
+
+.fortune-header h1 {
+  margin-top: 0;
+}
+
+#fortune-date {
+  color: #777;
+  font-size: 14px;
+}
+
+.fortune-content {
+  margin-top: 24px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.fortune-label {
+  color: #777;
+  margin-bottom: 16px;
+}
+
+#fortune-button {
+  background: #e53935;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#fortune-button:hover {
+  background: #c62828;
+}
+
+#fortune-button:active {
+  transform: scale(0.97);
+}
+
+#fortune-result {
+  margin-top: 24px;
+}
+
+.fortune-rank {
+  font-size: 32px;
+  font-weight: bold;
+  color: #e53935;
+  margin: 10px 0;
+}
+
+.fortune-message {
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+.fortune-info {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.fortune-item {
+  flex: 1;
+  min-width: 130px;
+  padding: 12px;
+  background: #fff0f0;
+  border-radius: 8px;
+}
+
+.fortune-item-label {
+  display: block;
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.fortune-item-value {
+  display: block;
+  font-weight: bold;
+  font-size: 16px;
+}
+

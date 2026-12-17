@@ -4,105 +4,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>今日のToDo！</title>
+  <title>ToDo</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <main class="app">
+  <p id="today-date" class="today-date"></p>
 
+  <main class="app">
     <header class="app-header">
-      <img class="app-icon" src="image/todo.svg" alt="ToDoアイコン">
-      <h1>今日のToDo！！</h1>
+      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
+      <h1>ToDo</h1>
     </header>
 
-    <section class="today-info">
-      <h2 id="today-date"></h2>
-      <p class="catch-copy">今日やること、忘れてない？</p>
+    <form id="todo-form" class="todo-form">
+      <label for="todo-input">やること</label>
+      <div class="form-row">
+        <input id="todo-input" type="text" maxlength="100" required>
+        <button type="submit">追加</button>
+      </div>
+    </form>
+
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <h2 id="todo-heading">一覧</h2>
+      </div>
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-message" class="empty-message">ToDoはありません。</p>
     </section>
 
-    <section class="daily-features">
+    <footer>データはこのブラウザに保存されます。</footer>
+  </main>
 
-      <div class="feature-box">
-        <h2>☀ 今日の天気</h2>
-        <select id="weather-select">
-          <option value="">天気を選んでね</option>
-          <option value="☀️ 晴れ">☀️ 晴れ</option>
-          <option value="⛅ 曇り">⛅ 曇り</option>
-          <option value="☔ 雨">☔ 雨</option>
-          <option value="❄️ 雪">❄️ 雪</option>
-        </select>
-        <p id="weather-display">今日の天気は？</p>
-      </div>
+  <!-- 今日の運勢画面 -->
+  <section class="fortune-app" aria-labelledby="fortune-heading">
+    <header class="fortune-header">
+      <h1 id="fortune-heading">今日の運勢</h1>
+      <p id="fortune-date"></p>
+    </header>
 
-      <div class="feature-box fortune-box">
-        <h2>🎯 今日のおみくじ</h2>
-        <button type="button" id="fortune-button">
-          おみくじを引く！
-        </button>
-        <p id="fortune-result">今日の運勢は……？</p>
-      </div>
+    <div class="fortune-content">
+      <p class="fortune-label">今日の運勢を占ってみよう！</p>
 
-    </section>
-
-    <section class="notification-box">
-      <h2>⏰ 朝のお知らせ</h2>
-      <p>毎朝7時にToDoを通知します。</p>
-      <button type="button" id="notification-button">
-        通知を許可する
+      <button id="fortune-button" type="button">
+        おみくじを引く！
       </button>
-      <p id="notification-status">
-        ※通知を受け取るには許可が必要です。
-      </p>
-    </section>
 
-    <div class="content-layout">
-      <div class="todo-content">
+      <div id="fortune-result" hidden>
+        <p id="fortune-rank" class="fortune-rank"></p>
+        <p id="fortune-message" class="fortune-message"></p>
 
-        <form id="todo-form" class="todo-form">
-          <h2>🔥 今日やることを追加！</h2>
-
-          <label for="todo-input">やること</label>
-          <div class="form-row">
-            <input
-              id="todo-input"
-              type="text"
-              maxlength="100"
-              placeholder="例：数学の宿題"
-              required
-            >
-            <button type="submit">追加</button>
+        <div class="fortune-info">
+          <div class="fortune-item">
+            <span class="fortune-item-label">ラッキーカラー</span>
+            <span id="lucky-color" class="fortune-item-value"></span>
           </div>
 
-          <div class="due-date-row">
-            <label for="due-date">期限（任意）</label>
-            <input id="due-date" type="date">
+          <div class="fortune-item">
+            <span class="fortune-item-label">ラッキーアイテム</span>
+            <span id="lucky-item" class="fortune-item-value"></span>
           </div>
-        </form>
-
-        <section class="todo-section"
-          aria-labelledby="todo-heading">
-
-          <div class="section-heading">
-            <h2 id="todo-heading">📌 やること一覧</h2>
-          </div>
-
-          <ul id="todo-list" class="todo-list"></ul>
-
-          <p id="empty-message">
-            ToDoはありません。
-          </p>
-
-        </section>
+        </div>
       </div>
     </div>
 
-    <footer>
-      データはこのブラウザに保存されます。
-      <br>
-      今日も一日、やることを忘れずに！
-    </footer>
-
-  </main>
+    <footer>今日も素敵な一日になりますように！</footer>
+  </section>
 </body>
 </html>
