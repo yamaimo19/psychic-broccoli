@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ja">
 <head>
@@ -35,6 +34,80 @@
 
     <footer>データはこのブラウザに保存されます。</footer>
   </main>
+
+  <!-- 通知の設定画面 -->
+  <section class="notification-app" aria-labelledby="notification-heading">
+    <header class="notification-header">
+      <h1 id="notification-heading">通知の設定</h1>
+      <p>好きな時間にToDoを確認しよう！</p>
+    </header>
+
+    <div class="notification-content">
+      <label for="notification-time">通知する時間</label>
+
+      <select id="notification-time">
+        <option value="">時間を選択してください</option>
+        <option value="07:00">朝（7:00）</option>
+        <option value="12:00">昼（12:00）</option>
+        <option value="20:00">夜（20:00）</option>
+      </select>
+
+      <button id="notification-setting-button" type="button">
+        通知を設定する
+      </button>
+
+      <p id="notification-status" class="notification-status">
+        通知する時間を選んでください。
+      </p>
+    </div>
+
+    <footer>設定した時間に毎日通知します。</footer>
+  </section>
+
+  <!-- 今日の天気画面 -->
+  <section class="weather-app" aria-labelledby="weather-heading">
+    <header class="weather-header">
+      <h1 id="weather-heading">今日の天気</h1>
+      <p id="weather-location">現在地を取得しています...</p>
+    </header>
+
+    <div class="weather-content">
+      <p id="weather-status">天気情報を取得しています...</p>
+
+      <div id="weather-result" hidden>
+        <div class="weather-main">
+          <span id="weather-icon" class="weather-icon"></span>
+          <div>
+            <p id="weather-description" class="weather-description"></p>
+            <p id="weather-temperature" class="weather-temperature"></p>
+          </div>
+        </div>
+
+        <div class="weather-info">
+          <div class="weather-item">
+            <span class="weather-item-label">最高気温</span>
+            <span id="weather-max" class="weather-item-value"></span>
+          </div>
+
+          <div class="weather-item">
+            <span class="weather-item-label">最低気温</span>
+            <span id="weather-min" class="weather-item-value"></span>
+          </div>
+
+          <div class="weather-item">
+            <span class="weather-item-label">降水確率</span>
+            <span id="weather-rain" class="weather-item-value"></span>
+          </div>
+        </div>
+      </div>
+
+      <button id="weather-retry-button" type="button">
+        天気を再取得
+      </button>
+    </div>
+
+    <footer>天気データ：Open-Meteo</footer>
+  </section>
 
   <!-- 今日の運勢画面 -->
   <section class="fortune-app" aria-labelledby="fortune-heading">
